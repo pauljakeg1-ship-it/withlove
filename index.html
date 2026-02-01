@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+<style>
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+font-family: "Poppins", Arial, sans-serif;
+overflow: hidden;
+}
+
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+background: #ff758c;
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+transition: background 0.5s ease;
+}
+
+.box {
+background: rgba(255, 255, 255, 0.8);
+padding: 25px 20px;
+border-radius: 25px;
+text-align: center;
+box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+width: 90%;
+max-width: 400px;
+height: auto;
+animation: pop 0.5s ease;
+position: relative;
+}
+
+@keyframes pop {
+from { transform: scale(0.8); opacity: 0; }
+to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+font-size: 24px;
+margin-bottom: 20px;
+color: #ff4d6d;
+}
+
+button {
+padding: 15px 25px;
+font-size: 18px;
+border: none;
+border-radius: 999px;
+cursor: pointer;
+transition: transform 0.2s ease;
+min-width: 100px;
+}
+
+button:hover {
+transform: scale(1.1);
+}
+
+#yes {
+background: linear-gradient(135deg, #ff4d6d, #ff758c);
+color: white;
+margin-right: 12px;
+position: relative;
+z-index: 1; /* always on top */
+}
+
+#no {
+background-color: #dee2e6;
+color: #333;
+position: absolute;
+top: 70%;
+left: 50%;
+transform: translate(-50%, -50%);
+z-index: 0;
+}
+
+.heart {
+position: fixed;
+color: #ff4d6d;
+font-size: 20px;
+animation: float 5s linear infinite;
+opacity: 0.7;
+pointer-events: none;
+}
+
+@keyframes float {
+from { transform: translateY(100vh); }
+to { transform: translateY(-10vh); }
+}
+
+.final-page {
+width: 100%;
+height: 100%;
+background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+text-align: center;
+padding: 20px;
+box-sizing: border-box;
+}
+
+.final-page img {
+width: 70%;
+max-width: 300px;
+border-radius: 25px;
+margin-top: 20px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+animation: pop 0.5s ease;
+}
+
+.final-page h1 {
+font-size: 32px;
+margin-bottom: 10px;
+}
+
+.final-page p {
+font-size: 20px;
+margin: 5px 0;
+}
+
+@media (max-width: 500px) {
+button {
+padding: 18px 28px;
+font-size: 20px;
+}
+h1 {
+font-size: 22px;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="box">
+<h1>Will you be my Valentine? 💘</h1>
+<button id="yes" onclick="yesClicked()">Yes 💖</button>
+<button id="no">No 😶</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const box = document.getElementById("box");
+const body = document.body;
+
+// Set the background to her photo
+body.style.backgroundImage = "url('budi.jpg')";
+
+// Move NO button but avoid YES button
+function moveButton() {
+const boxRect = box.getBoundingClientRect();
+const yesRect = yesBtn.getBoundingClientRect();
+const btnWidth = noBtn.offsetWidth;
+const btnHeight = noBtn.offsetHeight;
+
+let x, y, overlap;
+do {
+x = Math.random() * (box.clientWidth - btnWidth);
+y = Math.random() * (box.clientHeight - btnHeight);
+
+const noLeft = boxRect.left + x;
+const noRight = noLeft + btnWidth;
+const noTop = boxRect.top + y;
+const noBottom = noTop + btnHeight;
+
+overlap = !(noRight < yesRect.left ||
+noLeft > yesRect.right ||
+noBottom < yesRect.top ||
+noTop > yesRect.bottom);
+} while (overlap);
+
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function yesClicked() {
+document.body.innerHTML = `
+<div class="final-page">
+<h1>🎉 Yayyyy! 💖</h1>
+<p>Happy Valentine’s Day,<br><strong>Budi Jasmin</strong> 😍</p>
+<p>You just made my day 💕</p>
+<img src="budi.jpg" alt="Budi Jasmin">
+</div>
+`;
+}
+
+// Floating hearts
+setInterval(() => {
+const heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "💖";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = (16 + Math.random() * 24) + "px";
+document.body.appendChild(heart);
+setTimeout(() => heart.remove(), 5000);
+}, 400);
+</script>
+
+</body>
+</html>
